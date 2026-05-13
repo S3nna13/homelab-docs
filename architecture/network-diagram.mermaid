@@ -1,0 +1,9 @@
+graph TD
+    Internet[Internet] -->|WAN| Router[Router / Firewall]
+    Router -->|LAN| Switch[Gigabit Switch]
+    Switch -->|192.168.1.10| Optiplex1[Dell Optiplex 1<br/>Docker Host Primary]
+    Switch -->|192.168.1.11| Optiplex2[Dell Optiplex 2<br/>Docker Host Secondary]
+    Switch -->|192.168.1.20| MSI[MSI Laptop<br/>Dev Workstation]
+    Switch -->|192.168.1.30| MacBook[MacBook Pro<br/>Primary Workstation]
+    Switch -->|192.168.1.40| ZimaBoard[ZimaBoard<br/>Always-On Services]
+    Switch -->|192.168.1.50| Jetson[Jetson Orin<br/>AI Inference]

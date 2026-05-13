@@ -1,0 +1,19 @@
+# Uptime Kuma
+
+Service uptime monitoring.
+
+## Docker Compose
+
+```yaml
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  uptime-kuma-data:
+```

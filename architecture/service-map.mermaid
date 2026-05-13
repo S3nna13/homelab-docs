@@ -1,0 +1,26 @@
+graph LR
+    subgraph DockerHost1[Dell Optiplex 1]
+        Ollama[Ollama :11434]
+        OpenWebUI[Open WebUI :8080]
+        Portainer[Portainer :9000]
+        Chroma[ChromaDB :8000]
+    end
+    subgraph DockerHost2[Dell Optiplex 2]
+        Grafana[Grafana :3000]
+        Prometheus[Prometheus :9090]
+        MLflow[MLflow :5000]
+        UptimeKuma[Uptime Kuma :3001]
+    end
+    subgraph ZimaBoard[ZimaBoard]
+        Traefik[Traefik :80/443]
+        Cloudflare[Cloudflare Tunnel]
+    end
+    Jetson[Jetson Orin] -->|GPU| Ollama
+    OpenWebUI -->|API| Ollama
+    RAG[RAG App] -->|embed| Chroma
+    RAG -->|generate| Ollama
+    Traefik -->|proxy| OpenWebUI
+    Traefik -->|proxy| Grafana
+    Traefik -->|proxy| Portainer
+    Prometheus -->|scrape| NodeExporter
+    Grafana -->|query| Prometheus
